@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jack's Tuition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBFAF7;
+    --paper-2:#F4F2EB;
+    --ink:#1B1815;
+    --ink-soft:#6B655C;
+    --hair:#E4DFD4;
+    --brass:#9C7B36;
+    --brass-soft:#B89A5E;
+    --serif:"Fraunces", Georgia, "Times New Roman", serif;
+    --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --pad:clamp(1.5rem, 5vw, 6rem);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-optical-sizing:auto;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    line-height:1.5;
+  }
+
+  ::selection{background:var(--brass);color:var(--paper);}
+
+  a{color:inherit;text-decoration:none;}
+  :focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:1px;}
+
+  .label{
+    font-family:var(--mono);
+    font-weight:400;
+    font-size:.72rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  .wrap{max-width:1180px;margin:0 auto;padding-inline:var(--pad);}
+
+  /* ---------- top bar ---------- */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb, var(--paper) 86%, transparent);
+    backdrop-filter:saturate(120%) blur(8px);
+    border-bottom:1px solid transparent;
+    transition:border-color .4s ease, background .4s ease;
+  }
+  header.scrolled{border-bottom-color:var(--hair);}
+  .bar{
+    display:flex;align-items:center;justify-content:space-between;
+    height:64px;
+  }
+  .mark{
+    font-family:var(--mono);font-size:.78rem;letter-spacing:.26em;
+    text-transform:uppercase;font-weight:500;
+    display:flex;align-items:center;gap:.6em;
+  }
+  .mark .dot{width:5px;height:5px;background:var(--brass);border-radius:50%;display:inline-block;}
+  nav.links{display:flex;gap:2.2rem;}
+  nav.links a{
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--ink-soft);
+    position:relative;padding-block:.4rem;transition:color .25s ease;
+  }
+  nav.links a::after{
+    content:"";position:absolute;left:0;bottom:.1rem;height:1px;width:0;
+    background:var(--brass);transition:width .3s ease;
+  }
+  nav.links a:hover{color:var(--ink);}
+  nav.links a:hover::after{width:100%;}
+  @media(max-width:680px){ nav.links{display:none;} }
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:clamp(3.5rem,9vw,7rem);padding-bottom:clamp(4rem,10vw,8rem);}
+  .badge{
+    width:clamp(64px,9vw,96px);height:clamp(64px,9vw,96px);
+    margin-bottom:2.2rem;
+  }
+  .badge svg{width:100%;height:100%;display:block;}
+
+  .brandline{
+    font-family:var(--mono);font-weight:500;
+    font-size:clamp(.8rem,2.4vw,1rem);
+    letter-spacing:.4em;text-transform:uppercase;
+    color:var(--ink);margin:0 0 clamp(2.2rem,5vw,3.4rem);
+  }
+
+  .hero h1{
+    font-weight:340;
+    font-size:clamp(2.1rem,5.6vw,4rem);
+    line-height:1.08;letter-spacing:-.015em;
+    margin:0;max-width:18ch;
+  }
+  .hero h1 .soft{color:var(--ink-soft);}
+
+  /* itemized statement (the signature) */
+  .statement{
+    margin:clamp(2.4rem,6vw,4rem) 0 0;
+    max-width:520px;
+  }
+  .stmt-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding-bottom:.7rem;border-bottom:1px solid var(--hair);
+    margin-bottom:.4rem;
+  }
+  .stmt-head .label{font-size:.66rem;}
+  .line{
+    display:flex;align-items:baseline;
+    padding:.62rem 0;
+    font-size:clamp(1.15rem,2.6vw,1.5rem);
+    font-weight:380;
+  }
+  .line .item{white-space:nowrap;}
+  .line .leader{
+    flex:1;margin:0 .85em;align-self:center;
+    border-bottom:1.5px dotted var(--hair);
+    transform:translateY(-.18em);
+  }
+  .line .amt{
+    font-family:var(--mono);font-size:.82rem;letter-spacing:.12em;
+    color:var(--brass);white-space:nowrap;
+  }
+  .stmt-total{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin-top:.4rem;padding-top:.95rem;
+    border-top:2px solid var(--ink);
+  }
+  .stmt-total .due{
+    font-family:var(--serif);font-style:italic;font-weight:420;
+    font-size:clamp(1.25rem,3vw,1.65rem);
+  }
+  .stmt-total .paid{
+    font-family:var(--mono);font-size:.74rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-soft);
+  }
+  .worth{
+    margin-top:1.6rem;font-style:italic;color:var(--ink-soft);
+    font-size:clamp(1.05rem,2.4vw,1.3rem);font-weight:380;
+  }
+
+  /* ---------- generic section ---------- */
+  section{padding-block:clamp(4rem,10vw,8rem);}
+  .tint{background:var(--paper-2);}
+  .sec-grid{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);
+    gap:clamp(2rem,6vw,5rem);align-items:start;
+  }
+  @media(max-width:820px){ .sec-grid{grid-template-columns:1fr;gap:1.4rem;} }
+  .eyebrow{margin:0 0 .4rem;}
+
+  .lede{
+    font-size:clamp(1.45rem,3.4vw,2.15rem);
+    line-height:1.28;font-weight:360;letter-spacing:-.01em;margin:0;
+  }
+  .lede b{font-weight:520;font-style:normal;}
+
+  .virtues{
+    margin:clamp(1.6rem,4vw,2.4rem) 0;
+    font-family:var(--serif);font-style:italic;
+    font-size:clamp(1.2rem,2.8vw,1.7rem);font-weight:400;
+    color:var(--brass);line-height:1.5;
+  }
+  .virtues span{color:var(--brass-soft);font-style:normal;padding:0 .35em;}
+
+  .body-copy{
+    font-size:clamp(1.05rem,2vw,1.22rem);
+    line-height:1.6;font-weight:380;color:var(--ink);
+    max-width:46ch;
+  }
+  .body-copy + .body-copy{margin-top:1.1rem;}
+  .body-copy.muted{color:var(--ink-soft);}
+
+  /* ---------- divisions / catalog ---------- */
+  .catalog{margin-top:clamp(1rem,3vw,2rem);border-top:1px solid var(--ink);}
+  .row{
+    display:grid;grid-template-columns:minmax(140px,.5fr) 1fr auto;
+    align-items:baseline;gap:1.5rem;
+    padding:clamp(1.6rem,4vw,2.4rem) 0;
+    border-bottom:1px solid var(--hair);
+  }
+  .row:hover .row-name{color:var(--brass);}
+  .row-name{
+    font-size:clamp(1.6rem,4vw,2.4rem);font-weight:360;
+    letter-spacing:-.01em;transition:color .3s ease;
+  }
+  .row-desc{
+    font-size:clamp(1rem,1.9vw,1.18rem);font-weight:380;
+    color:var(--ink-soft);line-height:1.5;max-width:42ch;
+  }
+  .row-tag{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--brass);white-space:nowrap;
+  }
+  @media(max-width:680px){
+    .row{grid-template-columns:1fr;gap:.55rem;}
+    .row-tag{order:-1;}
+  }
+
+  /* ---------- closing ---------- */
+  .closing{text-align:left;}
+  .closing p{
+    margin:0;font-size:clamp(2rem,6vw,4.2rem);
+    line-height:1.12;font-weight:330;letter-spacing:-.02em;
+  }
+  .closing .a,.closing .b{color:var(--ink-soft);}
+  .closing .c{color:var(--ink);margin-top:.15em;}
+  .closing .c em{font-style:italic;font-weight:440;}
+  .closing .c .t{color:var(--brass);font-style:italic;}
+
+  /* ---------- footer ---------- */
+  footer{padding-block:clamp(3.5rem,8vw,6rem);border-top:1px solid var(--hair);}
+  .foot-grid{
+    display:flex;flex-wrap:wrap;justify-content:space-between;
+    align-items:flex-end;gap:2.5rem;
+  }
+  .contact-line{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--ink-soft);font-weight:380;}
+  .email{
+    display:inline-block;margin-top:.5rem;
+    font-family:var(--serif);font-size:clamp(1.5rem,4vw,2.4rem);
+    font-weight:420;letter-spacing:-.01em;
+    border-bottom:1.5px solid var(--hair);padding-bottom:2px;
+    transition:border-color .3s ease, color .3s ease;
+  }
+  .email:hover{color:var(--brass);border-color:var(--brass);}
+  .foot-meta{
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--ink-soft);line-height:2;text-align:right;
+  }
+  .foot-meta .badge-sm{
+    display:inline-flex;align-items:center;gap:.6em;margin-bottom:.6rem;
+    color:var(--ink);
+  }
+  .foot-meta .badge-sm svg{width:26px;height:26px;}
+  @media(max-width:560px){ .foot-meta{text-align:left;} }
+
+  /* ---------- reveal motion ---------- */
+  .rise{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);}
+  .rise.in{opacity:1;transform:none;}
+  [data-stagger] .rise{transition-delay:calc(var(--i,0) * 90ms);}
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .rise{opacity:1;transform:none;transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap bar">
+    <span class="mark"><span class="dot"></span>Jack&rsquo;s&nbsp;Tuition</span>
+    <nav class="links" aria-label="Primary">
+      <a href="#make">What We Make</a>
+      <a href="#divisions">Divisions</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap" data-stagger>
+      <div class="badge rise" style="--i:0">
+        <svg viewBox="0 0 120 120" role="img" aria-label="Jack's Tuition monogram">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="var(--brass)" stroke-width="1"/>
+          <text x="60" y="62" text-anchor="middle" dominant-baseline="central"
+                font-family="Fraunces, serif" font-size="64" font-weight="400" fill="var(--ink)">J</text>
+        </svg>
+      </div>
+
+      <p class="brandline rise" style="--i:1">Jack&rsquo;s Tuition</p>
+
+      <h1 class="rise" style="--i:2">The best moments of our lives aren&rsquo;t free. <span class="soft">The things we remember forever ask something of us first.</span></h1>
+
+      <!-- the signature: an itemized statement -->
+      <div class="statement rise" style="--i:3" aria-label="The cost of what matters">
+        <div class="stmt-head">
+          <span class="label">Statement of what it costs</span>
+          <span class="label">Due</span>
+        </div>
+
+        <div class="line"><span class="item">Time</span><span class="leader" aria-hidden="true"></span><span class="amt">in full</span></div>
+        <div class="line"><span class="item">Courage</span><span class="leader" aria-hidden="true"></span><span class="amt">in full</span></div>
+        <div class="line"><span class="item">Heartbreak</span><span class="leader" aria-hidden="true"></span><span class="amt">in full</span></div>
+        <div class="line"><span class="item">Nerve</span><span class="leader" aria-hidden="true"></span><span class="amt">in full</span></div>
+
+        <div class="stmt-total">
+          <span class="due">That&rsquo;s the tuition.</span>
+          <span class="paid">Balance &mdash; paid</span>
+        </div>
+      </div>
+
+      <p class="worth rise" style="--i:4">And it&rsquo;s worth every cent.</p>
+    </div>
+  </section>
+
+  <!-- WHAT WE MAKE -->
+  <section id="make" class="tint">
+    <div class="wrap sec-grid">
+      <div>
+        <p class="label eyebrow rise">What We Make</p>
+      </div>
+      <div data-stagger>
+        <p class="lede rise" style="--i:0">Founded by writer and producer <b>David Crane</b>, Jack&rsquo;s Tuition develops film, television, and digital projects about people chasing something that matters.</p>
+
+        <p class="virtues rise" style="--i:1">Love <span>/</span> Purpose <span>/</span> Connection <span>/</span> Redemption <span>/</span> The impossible dream.</p>
+
+        <p class="body-copy rise" style="--i:2">We tell stories with heart, humor, and just enough magic to remind us why the chase is worth it.</p>
+        <p class="body-copy muted rise" style="--i:3">Because the moments that define us rarely come easy. And the things worth having rarely come free.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVISIONS -->
+  <section id="divisions">
+    <div class="wrap">
+      <p class="label eyebrow rise">Divisions</p>
+      <div class="catalog" data-stagger>
+        <div class="row rise" style="--i:0">
+          <span class="row-name">Film</span>
+          <span class="row-desc">Character-driven comedies, dramedies, and original genre stories.</span>
+          <span class="row-tag">Feature</span>
+        </div>
+        <div class="row rise" style="--i:1">
+          <span class="row-name">Television</span>
+          <span class="row-desc">Scripted series built around unforgettable characters and emotional stakes.</span>
+          <span class="row-tag">Series</span>
+        </div>
+        <div class="row rise" style="--i:2">
+          <span class="row-name">Digital</span>
+          <span class="row-desc">Stories designed to surprise, connect, and entertain.</span>
+          <span class="row-tag">Short&nbsp;Form</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="tint">
+    <div class="wrap closing" data-stagger>
+      <p class="a rise" style="--i:0">Talent helps.</p>
+      <p class="b rise" style="--i:1">Luck helps.</p>
+      <p class="c rise" style="--i:2">But every worthwhile story <span class="t">charges tuition.</span></p>
+    </div>
+  </section>
+
+  <!-- CONTACT / FOOTER -->
+  <footer id="contact">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <p class="contact-line rise">For development, production, or general inquiries:</p>
+          <a class="email rise" href="mailto:hello@jackstuition.com">hello@jackstuition.com</a>
+        </div>
+        <div class="foot-meta rise">
+          <span class="badge-sm">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="56" fill="none" stroke="var(--brass)" stroke-width="2"/>
+              <text x="60" y="62" text-anchor="middle" dominant-baseline="central" font-family="Fraunces, serif" font-size="64" font-weight="400" fill="currentColor">J</text>
+            </svg>
+            Jack&rsquo;s Tuition
+          </span><br>
+          Los Angeles, California<br>
+          Est. when the bill came due
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  // sticky header hairline
+  const header = document.querySelector('header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  // scroll reveals
+  const items = document.querySelectorAll('.rise');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    items.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold:0.15, rootMargin:'0px 0px -8% 0px'});
+    items.forEach(el => io.observe(el));
+    // ensure above-the-fold hero animates immediately
+    requestAnimationFrame(() => {
+      document.querySelectorAll('.hero .rise').forEach(el => el.classList.add('in'));
+    });
+  }
+</script>
+</body>
+</html>
